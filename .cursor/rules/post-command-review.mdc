@@ -1,0 +1,36 @@
+---
+description: After every command or code change, verify optimization and security
+alwaysApply: true
+---
+
+# Post-Command Optimization & Security Review
+
+After every shell command, edit, or code generation, briefly verify the result is optimized and secure before moving on.
+
+## Optimization
+
+- Avoid unnecessary work: redundant loops, duplicate fetches, unused imports/variables, or over-fetching data
+- Prefer existing utilities and patterns over reimplementing logic
+- Check algorithmic cost for hot paths (nested loops, unbounded queries, N+1 patterns)
+- Remove dead code and simplify when the change introduced complexity without benefit
+
+## Security
+
+- Never hardcode secrets, API keys, tokens, or credentials; use environment variables or secure config
+- Validate and sanitize all external input (query params, request bodies, file uploads, user text)
+- Avoid injection risks: parameterized queries, escaped output, no `eval`/`innerHTML` with untrusted data
+- Check auth and authorization on sensitive routes, mutations, and data access
+- Do not log or expose sensitive data (passwords, tokens, PII) in errors, logs, or responses
+
+## When to Act
+
+If an issue is found, fix it in the same turn when the fix is small. If the fix is large or risky, call it out explicitly and propose a follow-up rather than silently leaving it.
+
+## Quick Checklist
+
+```
+[ ] No obvious performance waste introduced?
+[ ] No secrets or credentials in code?
+[ ] User/external input handled safely?
+[ ] Sensitive operations properly authorized?
+```

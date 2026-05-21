@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+
+  --color-lab-paper: #f8fafc;
+  --color-lab-ink: #0f172a;
+  --color-lab-muted: #64748b;
+  --color-lab-line: #e2e8f0;
+  --color-lab-primary: #2563eb;
+  --color-lab-primary-dark: #1d4ed8;
+  --color-lab-primary-light: #dbeafe;
+  --color-lab-accent: #16a34a;
+  --color-lab-accent-light: #dcfce7;
+  --color-lab-sage: #ecfdf3;
+  --color-lab-card: #ffffff;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply min-h-screen bg-lab-paper font-sans text-lab-ink;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 0% -10%, rgba(37, 99, 235, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(37, 99, 235, 0.05), transparent),
+      radial-gradient(ellipse 50% 30% at 50% 100%, rgba(22, 163, 74, 0.04), transparent),
+      linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      32px 32px,
+      32px 32px;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-blue-200/80 text-blue-950;
+  }
+}
+
+@layer components {
+  .lab-card {
+    @apply rounded-3xl border border-lab-line/80 bg-lab-card/90 shadow-sm backdrop-blur-sm;
+  }
+
+  .lab-card-hover {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-lab-primary/25 hover:shadow-lg;
+  }
+
+  .lab-page-header {
+    @apply relative overflow-hidden rounded-3xl border border-blue-100/80 bg-gradient-to-br from-white via-blue-50/40 to-lab-card p-8 shadow-md;
+  }
+
+  .lab-page-header::before {
+    content: '';
+    @apply pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue-200/25 blur-3xl;
+  }
+
+  .lab-page-header::after {
+    content: '';
+    @apply pointer-events-none absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-emerald-200/20 blur-3xl;
+  }
+
+  .lab-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-lab-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-lab-primary-dark hover:shadow-md active:scale-[0.98] disabled:opacity-60;
+  }
+
+  .lab-btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-lab-accent px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-600 hover:shadow-md active:scale-[0.98] disabled:opacity-60;
+  }
+
+  .lab-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-lab-line bg-white px-4 py-2.5 text-sm font-semibold text-lab-ink shadow-sm transition hover:border-lab-primary/30 hover:bg-blue-50/50 active:scale-[0.98];
+  }
+
+  .lab-input {
+    @apply w-full rounded-xl border border-lab-line bg-white px-3.5 py-2.5 text-sm shadow-sm transition placeholder:text-slate-400 focus:border-lab-primary focus:outline-none focus:ring-2 focus:ring-blue-100;
+  }
+
+  .lab-section-title {
+    @apply font-display text-xl text-lab-ink md:text-2xl;
+  }
+
+  .lab-kicker {
+    @apply text-xs font-semibold uppercase tracking-widest text-lab-primary;
+  }
+
+  .lab-notice {
+    @apply rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-50 to-blue-100/30 px-4 py-3 text-sm text-blue-950;
+  }
+
+  .lab-notice-accent {
+    @apply rounded-2xl border border-lab-accent/25 bg-gradient-to-br from-lab-accent-light to-lab-sage px-4 py-4 text-sm text-emerald-950;
+  }
+
+  .lab-divider {
+    @apply flex items-center gap-3 py-1 text-xs font-semibold uppercase tracking-wide text-lab-muted;
+  }
+
+  .lab-divider::before,
+  .lab-divider::after {
+    content: '';
+    @apply h-px flex-1 bg-lab-line;
+  }
+}
